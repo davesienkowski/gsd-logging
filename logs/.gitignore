@@ -1,0 +1,7 @@
+# GSD Logging - Ignore runtime files
+*.jsonl
+*.meta.json
+state/
+
+# Keep directory structure
+!.gitkeep

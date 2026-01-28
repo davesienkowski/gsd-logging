@@ -1,0 +1,147 @@
+# GSD Logging Configuration
+# ==========================
+# Author: David Sienkowski
+# GitHub: https://github.com/davesienkowski
+#
+# This file configures the GSD logging system.
+# Copy to .gsd/config/logging_config.yaml in your project.
+
+# General settings
+general:
+  # Enable/disable logging (default: true)
+  enabled: true
+  
+  # Debug mode - prints events to stderr (default: false)
+  debug: false
+  
+  # Log directory (relative to project root)
+  log_dir: ".gsd/logs"
+
+# Event filtering
+# Specify which event types to capture
+events:
+  # Session events
+  session:
+    start: true
+    end: true
+  
+  # Command events
+  commands:
+    invoked: true
+    completed: true
+    failed: true
+  
+  # Task events
+  tasks:
+    started: true
+    completed: true
+    failed: true
+    verification: true
+  
+  # Agent events
+  agents:
+    spawned: true
+    completed: true
+    error: true
+  
+  # Planning events
+  plans:
+    generated: true
+    verified: true
+    revision: true
+  
+  # Phase events
+  phases:
+    started: true
+    completed: true
+  
+  # Tool events (can be verbose - disable if too noisy)
+  tools:
+    pre_use: true
+    post_use: true
+  
+  # Error events
+  errors:
+    occurred: true
+    recovered: true
+  
+  # Context events
+  context:
+    loaded: true
+    warning: true
+    compacted: true
+
+# Output destinations
+outputs:
+  # Local JSONL files (always enabled)
+  local:
+    enabled: true
+    # Main events file
+    events_file: "events.jsonl"
+    # Per-session logs
+    session_logs: true
+    # Per-workflow logs  
+    workflow_logs: true
+    # Rotation settings
+    max_file_size_mb: 100
+    max_files: 10
+  
+  # OpenTelemetry export
+  otel:
+    enabled: false
+    # Set via OTEL_EXPORTER_OTLP_ENDPOINT environment variable
+    # protocol: "grpc"  # or "http/protobuf"
+    # endpoint: "http://localhost:4317"
+  
+  # Console output (for debugging)
+  console:
+    enabled: false
+    # Only show these event types in console
+    filter:
+      - "gsd.command.*"
+      - "gsd.error.*"
+      - "gsd.task.completed"
+
+# Enrichment settings
+enrichment:
+  # Add timing information
+  timing: true
+  
+  # Track parent-child relationships
+  hierarchy: true
+  
+  # Include GSD context (command, phase, agent)
+  context: true
+  
+  # Capture output summaries (truncated)
+  output_capture:
+    enabled: true
+    max_length: 500
+
+# Retention settings
+retention:
+  # Days to keep session logs
+  session_logs_days: 30
+  
+  # Days to keep workflow logs
+  workflow_logs_days: 90
+  
+  # Days to keep main events file
+  events_file_days: 365
+
+# Benchmark integration
+benchmark:
+  # Auto-extract metrics on session end
+  auto_extract: true
+  
+  # Metrics to extract
+  metrics:
+    - task_completion_rate
+    - task_success_rate
+    - command_success_rate
+    - agent_success_rate
+    - error_rate
+    - total_duration
+    - total_tokens
+    - efficiency_score
+    - reliability_score
